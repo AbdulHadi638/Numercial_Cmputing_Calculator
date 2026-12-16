@@ -2,7 +2,7 @@
 
 CS2008 / EE5054 Numerical Computing project: an interactive calculator for the numerical methods of the course, written in Python with NumPy, SciPy, SymPy and Matplotlib and a Tkinter window.
 
-![Numerical Calculator window](calc_gui.jpg)
+![Numerical Calculator window](calc_gui.png)
 
 ## How to run
 
