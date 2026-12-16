@@ -2,11 +2,12 @@
 
 CS2008 / EE5054 Numerical Computing project: an interactive calculator for the numerical methods of the course, written in Python with NumPy, SciPy, SymPy and Matplotlib and a Tkinter window.
 
+![Numerical Calculator window](calc_gui.jpg)
+
 ## How to run
 
-1. Install the libraries once (Anaconda already has them): `pip install -r requirements.txt`
-2. **In Spyder:** open `app.py` and press **F5**. The calculator window opens.
-   If no window appears, use *Run > Configuration per file > Execute in an external system terminal* and press F5 again.
+1. Install the libraries once: `pip install -r requirements.txt`
+2. Open the `numerical_calculator` folder in **VS Code** or another compatible IDE, open `app.py` and run it. The calculator window opens.
    **From a terminal:** `python app.py`
 3. Choose a method in the list on the left, type the inputs (each method starts with a worked example filled in), and press **Run** or Ctrl+Enter.
 4. The four tabs show the **Result**, the iteration **Table**, the **Plot**, and the **Method (formulas)** read from the method file. The File menu saves the result as text, the table as CSV and the plot as PNG.
@@ -35,6 +36,7 @@ numerical_calculator/
 │   ├── approx_*.py       best approximation (Gram–Schmidt, QR, SVD)
 │   ├── opt_*.py          optimisation (gradient descent)
 │   └── eig_*.py          eigenvalue/eigenvector approximation
+├── calc_gui.png          screenshot of the calculator window (shown at the top of this README)
 ├── tests/test_methods.py checks every method (52 tests)
 ├── tests/test_app.py     opens the window and runs every method (76 tests)
 └── requirements.txt
@@ -44,13 +46,14 @@ How a calculation flows: `app.py` builds the input form from `method_registry.py
 
 ## Running one method file on its own
 
-1. Open any method file, e.g. `methods/root_bisection.py`, and press **F5**. The demo at the bottom (`if __name__ == "__main__":`) runs and prints the iteration table and result.
-2. To try your own problem, type in the IPython console after running the file:
+1. Open any method file in VS Code or another compatible IDE, e.g. `methods/root_bisection.py`, and run it. The demo at the bottom (`if __name__ == "__main__":`) runs and prints the iteration table and result.
+2. To try your own problem, open a Python console (or a Jupyter/interactive window) in the project folder and type:
    ```python
+   from methods.root_bisection import bisection
    r = bisection("x^3 - 2x - 5", 2, 3, tol=1e-4)
    print(r)            # full table + result
    r.value             # just the root
-   r.dataframe()       # iteration table as a pandas DataFrame (opens in Variable Explorer)
+   r.dataframe()       # iteration table as a pandas DataFrame
    ```
 3. To run every test: `python -m pytest -v tests` from the project folder.
 
@@ -139,5 +142,5 @@ Every function returns a `Result` with `.value` (the answer), `.table` (one row 
   - `linalg.lu`, `solve`, `cholesky`, `lstsq`, `svd`, `eigvals` and `cond`
 - **Orders of convergence are checked numerically:** halving h divides the error by 4 (central difference, RK2, trapezoidal) or 16 (Simpson), as the theory predicts.
 - **Input validation:** 21 bad inputs are checked to give clear error messages.
-- **Every method file is executed on its own**, the way Spyder's F5 runs it.
+- **Every method file is executed on its own**, the way running it from an IDE does.
 - **The window is tested too** (`tests/test_app.py`): every one of the 51 menu entries is run with its example and must produce a result and its graph; 23 invalid inputs must each give an error message instead of a crash.
